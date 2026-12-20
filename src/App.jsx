@@ -1,65 +1,55 @@
-import Nav from './components/Nav.jsx'
-import Hero from './components/Hero.jsx'
-import Section from './components/Section.jsx'
-import GitHubActivity from './components/GitHubActivity.jsx'
-import SkillIcon from './icons.jsx'
-import ProjectCard from './components/ProjectCard.jsx'
-import { profile, experience, education, skills, projects, certifications, milestones } from './data.js'
+import { useEffect, useRef, useState } from 'react'
+import './styles.css'
 
-export default function App() {
-  const { links } = profile
-  return (
-    <>
-      <Nav />
-      <main>
-        <Hero />
-        <Section id="about" title="About me"><p className="lead">{profile.about}</p></Section>
-        <Section id="github" title="GitHub activity"><GitHubActivity user={profile.github} url={links.github} /></Section>
-        <Section id="experience" title="Work experience">
-          {experience.map(e => (
-            <article className="entry box" key={e.company}>
-              <header><div><h3>{e.company}</h3><p className="sub">{e.role}</p></div><span className="meta">{e.period}</span></header>
-              <ul>{e.points.map(p => <li key={p}>{p}</li>)}</ul>
-            </article>))}
-        </Section>
-        <Section id="education" title="Education">
-          {education.map(e => (
-            <article className="entry box" key={e.college}>
-              <header><div><h3>{e.college}</h3><p className="degree">{e.degree}</p><p className="sub">{e.university}</p></div><span className="meta">{e.period}<br />{e.score}</span></header>
-            </article>))}
-        </Section>
-        <Section id="skills" title="Technical skills">
-          <ul className="chips">{skills.map(s => <li key={s}><SkillIcon name={s} />{s}</li>)}</ul>
-        </Section>
-        <Section id="projects" title="Featured projects" wide>
-          <div className="grid">{projects.map(p => <ProjectCard key={p.title} {...p} />)}</div>
-        </Section>
-        <Section id="certifications" title="Certifications">
-          <div className="grid">
-            {certifications.map(c => (
-              <article className="card pad cert" key={c.title}>
-                <span className="meta">{c.year}</span><h3>{c.title}</h3><p className="sub">{c.issuer}</p><p className="muted">{c.detail}</p>
-              </article>))}
-          </div>
-        </Section>
-        <Section id="milestones" title="Milestones">
-          <ol className="milestones">
-            {milestones.map(t => (
-              <li key={t.title}><span className="meta">{t.year}</span><h3>{t.title}</h3><p className="sub">{t.place}</p><p className="muted">{t.detail}</p></li>))}
-          </ol>
-        </Section>
-        <Section id="contact" title="Get in touch">
-          <div className="contact card pad">
-            <p className="lead">Based in {profile.location}. Always happy to connect, talk tech and explore interesting ideas.</p>
-            <div className="actions">
-              <a className="btn" href={`mailto:${links.email}`}>Email</a>
-              <a className="btn" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-              <a className="btn" href={links.github} target="_blank" rel="noreferrer">GitHub</a>
-            </div>
-          </div>
-        </Section>
-      </main>
-      <footer>© {new Date().getFullYear()} {profile.name}</footer>
-    </>
-  )
+const github = 'https://github.com/Anu-253'
+const linkedin = 'https://www.linkedin.com/in/anagha-p-kulkarni-723498341/'
+const mail = 'mailto:anaghapk2005@gmail.com'
+const projects = [
+  { n: '01', title: 'TalentBridge AI', type: 'BACKEND / PLATFORM', desc: 'A recruitment platform connecting candidates and recruiters. Built around FastAPI, MongoDB, authentication, and role-specific workflows.', tools: ['FastAPI','MongoDB','REST APIs','Python'], link: 'https://github.com/Anu-253/TalentBridge-AI', visual: 'network', status:'IN DEVELOPMENT' },
+  { n: '02', title: 'AI Fitness Assistant', type: 'COMPUTER VISION / AI', desc: 'A computer-vision fitness assistant for tracking movement, counting repetitions and providing exercise feedback.', tools:['Python','OpenCV','FastAPI','PostgreSQL'], link:'https://github.com/Anu-253/AI_fitness', visual:'vision' },
+  { n: '03', title: 'Uber Ride Data Pipeline', type: 'DATA ENGINEERING', desc: 'An ETL exploration using Python and PySpark to clean, transform and validate ride-sharing data for structured analysis.', tools:['PySpark','Python','SQL','PostgreSQL'], link:'https://github.com/Anu-253/ride_sharing', visual:'pipeline', status:'IN DEVELOPMENT' },
+  { n: '04', title: 'Rapido Ride Analytics', type: 'DATA ANALYTICS', desc: 'A business-intelligence dashboard investigating ride demand, revenue patterns and operational trends.', tools:['Power BI','SQL','Python','Excel'], link:'https://github.com/Anu-253/Rapido-Ride-Analytics-Dashboard', visual:'analytics' }
+]
+const expertise = [
+  {num:'01',title:'Backend engineering',copy:'Building useful APIs, authentication flows and data-driven services.',tags:'Python / FastAPI / REST / MongoDB'},
+  {num:'02',title:'Data & analytics',copy:'Transforming raw information into reliable pipelines and clear insights.',tags:'SQL / PySpark / PostgreSQL / Power BI'},
+  {num:'03',title:'Applied AI',copy:'Exploring computer vision, intelligent tools and practical AI systems.',tags:'Machine learning / Computer vision / AI'}
+]
+function Arrow({ diagonal = false }){ return <span aria-hidden="true" className="arrow-icon">{diagonal ? '↗' : '→'}</span> }
+function Sculpture(){const ref=useRef(null);useEffect(()=>{const c=ref.current,ctx=c.getContext('2d');if(!ctx)return;let frame;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let px=0,py=0;const move=e=>{const r=c.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5};c.addEventListener('pointermove',move);function draw(ms){const w=c.width=600,h=c.height=600,t=reduced?0:ms*.00035;ctx.clearRect(0,0,w,h);const pts=[];for(let i=0;i<110;i++){const u=i/110*Math.PI*2;for(let j=0;j<32;j++){const v=j/32*Math.PI*2;const r=52+14*Math.cos(3*u+t);let x=(132+r*Math.cos(v))*Math.cos(u),y=(132+r*Math.cos(v))*Math.sin(u),z=r*Math.sin(v)+38*Math.sin(3*u+t);const a=t+px,b=.75+py;let X=x*Math.cos(a)-z*Math.sin(a),Z=x*Math.sin(a)+z*Math.cos(a),Y=y*Math.cos(b)-Z*Math.sin(b);Z=y*Math.sin(b)+Z*Math.cos(b);pts.push([X,Y,Z,v,u])}}pts.sort((a,b)=>a[2]-b[2]);for(const [x,y,z,v,u] of pts){const k=650/(650-z),light=Math.max(35,Math.min(250,145+100*Math.cos(v+u*.7+t)+z*.35));ctx.fillStyle=`rgb(${light},${light},${light})`;ctx.beginPath();ctx.arc(300+x*k,300+y*k,2.2*k,0,Math.PI*2);ctx.fill()}if(!reduced)frame=requestAnimationFrame(draw)}draw(0);return()=>{cancelAnimationFrame(frame);c.removeEventListener('pointermove',move)}},[]);return <canvas ref={ref} className="sculpture"/>}
+function MagneticOrb(){
+  const ref=useRef(null)
+  useEffect(()=>{
+    const element=ref.current; if(!element)return
+    const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if(reduced)return
+    function move(e){const r=element.getBoundingClientRect(); const x=((e.clientX-r.left)/r.width-.5);const y=((e.clientY-r.top)/r.height-.5);element.style.setProperty('--rx',`${(-y*15).toFixed(2)}deg`);element.style.setProperty('--ry',`${(x*18).toFixed(2)}deg`)}
+    function reset(){element.style.setProperty('--rx','0deg');element.style.setProperty('--ry','0deg')}
+    element.addEventListener('pointermove',move);element.addEventListener('pointerleave',reset)
+    return ()=>{element.removeEventListener('pointermove',move);element.removeEventListener('pointerleave',reset)}
+  },[])
+  return <div className="orb-stage" ref={ref} aria-hidden="true"><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/><Sculpture/><div className="orbit-cross">+</div><div className="orb-coordinate">41°03′ / 73°57′</div><div className="orb-label">DIGITAL MATTER / 001</div></div>
 }
+function Reveal({children,className=''}){const el=useRef(null);useEffect(()=>{const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');observer.unobserve(e.target)}})},{threshold:0.08});if(el.current)observer.observe(el.current);return()=>observer.disconnect()},[]);return <div ref={el} className={'reveal '+className}>{children}</div>}
+function ProjectVisual({kind}){const joints=[[160,48],[160,76],[126,92],[194,92],[101,130],[219,130],[82,168],[238,168],[142,157],[178,157],[115,207],[205,207],[95,250],[225,250]];const bones=[[0,1],[1,2],[1,3],[2,4],[4,6],[3,5],[5,7],[2,8],[3,9],[8,9],[8,10],[10,12],[9,11],[11,13]];return <div className={'project-visual '+kind} aria-hidden="true"><svg className="art-svg" viewBox="0 0 480 300" fill="none" stroke="currentColor">{kind==='vision'?<><g transform="translate(80 0)"><path d="M145 76 Q160 65 175 76 L198 92 221 130 241 169 232 175 210 137 180 111 182 156 210 207 230 250 218 255 192 212 160 174 128 212 102 255 90 250 110 207 138 156 140 111 110 137 88 175 79 169 99 130 122 92Z" fill="#333" stroke="#777"/><circle cx="160" cy="48" r="19" fill="#333"/>{bones.map(([a,b],i)=><line key={i} x1={joints[a][0]} y1={joints[a][1]} x2={joints[b][0]} y2={joints[b][1]} strokeWidth="2"/>)}{joints.map(([x,y],i)=><circle key={i} cx={x} cy={y} r="4" fill="#eee"/>)}<path d="M60 25h20M60 25v20M260 25h-20M260 25v20M60 270h20M60 270v-20M260 270h-20M260 270v-20" stroke="#888"/></g><text x="20" y="25">POSE / LANDMARKS</text><text x="340" y="270">CONCEPT VISUAL</text></>:kind==='network'?<>{[0,1,2,3,4,5].map((n)=>{const a=n*Math.PI/3,x=240+150*Math.cos(a),y=150+105*Math.sin(a);return <g key={n}><line x1="240" y1="150" x2={x} y2={y} stroke="#777" strokeDasharray="4 5"/><circle cx={x} cy={y} r="22" fill="#222"/><circle className="node-pulse" cx={x} cy={y} r="5" fill="#fff"/></g>})}<circle cx="240" cy="150" r="46" fill="#222"/><text x="240" y="154" textAnchor="middle">MATCH</text></>:kind==='pipeline'?<>{['EXTRACT','TRANSFORM','LOAD'].map((n,i)=><g key={n}><rect x={25+i*150} y="110" width="130" height="80" rx="4" fill="#222"/><text x={90+i*150} y="154" textAnchor="middle">{n}</text></g>)}<path className="flow-path" d="M25 210H455" strokeDasharray="8 12" strokeWidth="3"/><text x="25" y="240">DATA / PIPELINE</text></>:<>{Array.from({length:9},(_,i)=><path key={i} d={`M${20+i*55} 20L${60+i*48} 280 M20 ${20+i*30}L460 ${45+i*27}`} stroke="#444"/>)}<path className="flow-path" d="M50 230L130 175 210 190 270 80 390 110 430 45" strokeWidth="3" strokeDasharray="9 5"/>{[[50,230],[130,175],[210,190],[270,80],[390,110],[430,45]].map(([x,y],i)=><circle key={i} cx={x} cy={y} r="5" fill="#eee"/>)}<text x="20" y="25">RIDE / NETWORK</text></>}</svg></div>}
+function App(){
+ const [menu,setMenu]=useState(false),[command,setCommand]=useState(false),[contact,setContact]=useState(false),[copied,setCopied]=useState(false),[terminal,setTerminal]=useState('help')
+ useEffect(()=>{const handler=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setCommand(o=>!o)}if(e.key==='Escape'){setCommand(false);setMenu(false);setContact(false)}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler)},[])
+ useEffect(()=>{document.body.style.overflow=command?'hidden':'';return()=>document.body.style.overflow=''},[command])
+ const navigate=(href)=>{setMenu(false);setCommand(false);if(href.startsWith('#'))document.querySelector(href)?.scrollIntoView({behavior:'smooth'});else window.open(href,'_blank','noopener,noreferrer')}
+ return <>
+ <header className="site-header"><a className="logo" href="#home" aria-label="Anagha P Kulkarni home">anagha<span>®</span></a><nav className={menu?'site-nav open':'site-nav'} aria-label="Main navigation"><a onClick={()=>setMenu(false)} href="#work">Work</a><a onClick={()=>setMenu(false)} href="#about">About</a><a onClick={()=>setMenu(false)} href="#experience">Experience</a><a onClick={()=>setMenu(false)} href="#contact">Contact</a></nav><div className="nav-right"><button className="command-trigger" onClick={()=>setCommand(true)} aria-label="Open quick navigation">⌘ K</button><a className="availability" href={mail}><span className="pulse"/>OPEN TO WORK <Arrow diagonal/></a><button className="menu-button" aria-expanded={menu} aria-label="Toggle menu" onClick={()=>setMenu(x=>!x)}>{menu?'CLOSE':'MENU'} <span>{menu?'×':'+'}</span></button></div></header>
+ <main id="home"><section className="hero-section"><div className="noise-layer" aria-hidden="true"/><div className="hero-inner"><div className="hero-copy"><p className="eyebrow"><span className="tiny-square"/> PORTFOLIO / 2026—27</p><h1>ENGINEERING<br/><em>THE</em> <span className="outlined-word">UNEXPECTED.</span></h1><p className="hero-description">Hey, I'm <strong>Anagha P Kulkarni.</strong><br/>I build at the intersection of <em>code, data and intelligence.</em> Curious by nature, precise by design.</p><div className="hero-actions"><a href="#work" className="primary-button">EXPLORE MY WORK <Arrow diagonal/></a><a href="https://raw.githubusercontent.com/Anu-253/anu-portfolio/main/public/resume.pdf" target="_blank" rel="noreferrer" className="underlined-link">VIEW RESUME ↗</a></div></div><div className="hero-visual"><MagneticOrb/><div className="hero-visual-caption"><span>FIG 01.</span><span>EXPLORING THE SPACE<br/>BETWEEN LOGIC & IMAGINATION</span></div></div></div><div className="hero-bottom"><div><span className="dot-outline"/> BENGALURU, INDIA <span className="line-divider">/</span> AVAILABLE FOR 2027 ROLES</div><a href="#work">SCROLL TO DISCOVER <span>↓</span></a></div></section>
+ <section className="ticker" aria-label="Specializations"><div className="ticker-track"><span>PYTHON DEVELOPMENT</span><b>✳</b><span>DATA ENGINEERING</span><b>✳</b><span>APPLIED AI</span><b>✳</b><span>BACKEND SYSTEMS</span><b>✳</b><span>PYTHON DEVELOPMENT</span><b>✳</b><span>DATA ENGINEERING</span><b>✳</b></div></section>
+ <section id="work" className="section work-section"><Reveal><div className="section-heading"><div><span className="section-index">01 / SELECTED WORK</span><h2>Made with <em>intent.</em></h2></div><p>EXPLORATIONS IN ENGINEERING,<br/>INTELLIGENCE & EVERYTHING BETWEEN.</p></div></Reveal><div className="project-grid">{projects.map((p,i)=><Reveal key={p.title} className="project-wrap"><a className="project-card" href={p.link} target="_blank" rel="noopener noreferrer" aria-label={`View ${p.title} repository` }><ProjectVisual kind={p.visual}/><div className="project-info"><div className="project-topline"><span>{p.n} / {p.type}</span><Arrow diagonal/></div><div className="project-title-row"><h3>{p.title}</h3>{p.status&&<span className="wip">{p.status}</span>}</div><p>{p.desc}</p><div className="project-tags">{p.tools.map(t=><span key={t}>{t}</span>)}</div></div></a></Reveal>)}</div><div className="more-work"><p>ALWAYS SOMETHING IN THE WORKS.</p><a href={github} target="_blank" rel="noreferrer">EXPLORE ALL REPOSITORIES <Arrow diagonal/></a></div></section>
+ <section id="about" className="about-section"><Reveal><div className="section-index">02 / THE HUMAN BEHIND THE CODE</div><div className="about-grid"><div className="about-photo"><img src="/portrait.webp" alt="Black-and-white portrait of Anagha Kulkarni wearing glasses" loading="lazy"/><span className="photo-corner top-left"/><span className="photo-corner top-right"/><span className="photo-corner bottom-left"/><span className="photo-corner bottom-right"/><div className="photo-tag">A HUMAN, NOT JUST A GITHUB PROFILE.</div></div><div className="about-text"><h2>A curious mind.<br/>A little <em>different.</em></h2><p>I'm a Computer Science & Engineering student from Bengaluru, graduating in 2027. I enjoy turning abstract ideas into real products — especially where backend systems, data and AI meet.</p><p>I like understanding what happens beneath the surface: the API behind an interface, the story hiding in a dataset, and the weird little ideas that eventually become real applications.</p><div className="about-facts"><div><small>BASED IN</small><strong>Bengaluru, India</strong></div><div><small>EDUCATION</small><strong>B.Tech CSE · 2027</strong></div><div><small>CGPA</small><strong>9.14 / 10</strong></div></div><a className="underlined-link" href={linkedin} target="_blank" rel="noreferrer">CONNECT ON LINKEDIN ↗</a></div></div></Reveal></section>
+ <section className="section craft-section"><Reveal><div className="section-heading"><div><span className="section-index">03 / WHAT I WORK WITH</span><h2>Built on <em>curiosity.</em></h2></div><p>NOT A BUZZWORD COLLECTION.<br/>TOOLS I USE TO SOLVE PROBLEMS.</p></div></Reveal><div className="expertise-list">{expertise.map(e=><Reveal key={e.num}><div className="expertise-row"><span className="expertise-number">{e.num}</span><div><h3>{e.title}</h3><p>{e.copy}</p></div><span className="expertise-tags">{e.tags}</span><span className="expertise-cross">✳</span></div></Reveal>)}</div></section>
+ <section id="experience" className="section experience-section"><Reveal><div className="section-heading"><div><span className="section-index">04 / THE JOURNEY</span><h2>Always <em>becoming.</em></h2></div></div><div className="timeline"><div className="timeline-entry"><div className="timeline-date">2026 — PRESENT</div><div><h3>Software Developer Trainee</h3><p className="timeline-org">COMMONWEALTH BANK OF AUSTRALIA · APPRENTICESHIP</p><p>Developing practical software engineering skills through technical training and project-oriented work, with exposure to backend workflows and data systems.</p></div><details className="experience-detail"><summary>Details</summary><p>Focus: backend workflows, API development and data systems.</p></details></div><div className="timeline-entry"><div className="timeline-date">2026</div><div><h3>AI Internship</h3><p className="timeline-org">UNLOX ACADEMY</p><p>Explored applied AI and Python development through practical projects involving computer vision and application development.</p></div><details className="experience-detail"><summary>Details</summary><p>Focus: Python, computer vision and applied AI projects.</p></details></div><div className="timeline-entry"><div className="timeline-date">2023 — 2027</div><div><h3>B.Tech, Computer Science & Engineering</h3><p className="timeline-org">ACS COLLEGE OF ENGINEERING · VTU</p><p>Building a foundation in software development, computing, and analytical problem-solving. Current CGPA: 9.14.</p></div><details className="experience-detail"><summary>Details</summary><p>Focus: computer science fundamentals and software development.</p></details></div></div></Reveal></section>
+ <section className="section recognition-section"><Reveal><div className="section-heading"><div><span className="section-index">05 / LEARNING & RECOGNITION</span><h2>Proof of <em>progress.</em></h2></div></div><div className="cert-grid"><div className="cert-tile"><span>01 / CERTIFICATION</span><h3>Microsoft Certified:<br/>Azure AI Fundamentals</h3><p>AI-900 · Microsoft · 2025</p><span className="cert-mark">✳</span></div><div className="cert-tile"><span>02 / CERTIFICATION</span><h3>Internet of Things</h3><p>NPTEL · 2026 · 82%</p><span className="cert-mark">◎</span></div></div></Reveal></section>
+ <section className="section playground"><Reveal><div className="section-heading"><div><span className="section-index">06 / THE PLAYGROUND</span><h2>Stay <em>curious.</em></h2></div></div><div className="play-grid"><div className="terminal"><p>ANAGHA@PORTFOLIO:~$</p><form onSubmit={e=>{e.preventDefault();setTerminal(e.currentTarget.elements.cmd.value.trim().toLowerCase())}}><label htmlFor="cmd">Command</label><input id="cmd" name="cmd" placeholder="help"/><button>Run</button></form><pre>{({help:'Commands: about, skills, projects, contact',about:'Anagha P Kulkarni — CSE graduate candidate, 2027.',skills:'Python / FastAPI / SQL / Data / AI',projects:'TalentBridge AI / AI Fitness / Uber ETL / Rapido',contact:'anaghapk2005@gmail.com'})[terminal]||'Unknown command. Try help.'}</pre></div><div className="learning"><span className="section-index">CURRENTLY EXPLORING</span><h3>Agentic AI & Data Engineering</h3><p>Building practical skills through experiments and projects.</p><a href={github} target="_blank" rel="noreferrer">GITHUB ↗</a></div></div></Reveal></section><section id="contact" className="contact-section"><Reveal><div className="contact-inner"><span className="section-index">07 / LET'S CONNECT</span><p>GOT SOMETHING IN MIND?</p><button type="button" onClick={()=>setContact(true)} className="contact-heading">LET'S MAKE<br/><em>IT HAPPEN.</em><span>↗</span></button><div className="contact-footer"><span>OPEN TO GRADUATE OPPORTUNITIES, COLLABORATIONS & INTERESTING IDEAS.</span><button className="text-button" onClick={()=>setContact(true)}>CONTACT ME ↗</button></div></div></Reveal></section></main>
+ <footer className="footer"><span>© {new Date().getFullYear()} ANAGHA P KULKARNI</span><span>MADE WITH CURIOSITY ✳</span><div><a href={github} target="_blank" rel="noreferrer">GITHUB ↗</a><a href={linkedin} target="_blank" rel="noreferrer">LINKEDIN ↗</a><a href="#home">BACK TO TOP ↑</a></div></footer>
+ {contact&&<div className="command-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setContact(false)}}><div className="command-modal contact-modal" role="dialog" aria-modal="true" aria-label="Contact Anagha"><div className="command-top"><span>LET'S CONNECT</span><button onClick={()=>setContact(false)}>CLOSE ×</button></div><p>anaghapk2005@gmail.com</p><button onClick={async()=>{try{await navigator.clipboard.writeText('anaghapk2005@gmail.com');setCopied(true)}catch{setCopied(false)}}}>{copied?'Copied!':'Copy email address'}</button><a href={mail}>Open email app ↗</a><a href={linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div>}
+ {command&&<div className="command-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setCommand(false)}}><div className="command-modal" role="dialog" aria-modal="true" aria-label="Quick navigation"><div className="command-top"><span>QUICK NAVIGATION</span><button onClick={()=>setCommand(false)}>ESC ×</button></div>{[['Selected work','#work'],['About me','#about'],['Experience','#experience'],['Get in touch','#contact'],['GitHub profile',github],['LinkedIn',linkedin]].map(([name,href],i)=><button key={name} onClick={()=>navigate(href)}><span>0{i+1}</span>{name}<Arrow diagonal/></button>)}</div></div>}
+ </>
+}
+export default App
