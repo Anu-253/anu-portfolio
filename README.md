@@ -10,7 +10,7 @@ I'm a Computer Science and Engineering student graduating in 2027 and a Software
 
 My interests include Python backend development, data engineering, artificial intelligence and building meaningful software experiences.
 
-## Portfolio V2.1 — Monochrome Futurism
+## Portfolio  — Monochrome Futurism
 
 A complete visual redesign combining minimalist typography, interactive graphics and a monochromatic aesthetic.
 
